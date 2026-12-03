@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 982 for points near a circle"
+  description: >-
+    Erdős Problem 982 asks whether every convex polygon with n vertices has a vertex with at least
+    ⌊n/2⌋ distinct distances to the other vertices. The problem is open. google-deepmind/formal-conjectures
+    records one solved variant: for distinct points on a common circle, every point has at least ⌊n/2⌋
+    distinct distances to the others. This project proves in Lean 4 with Mathlib a quantitative
+    extension: if n points of the plane lie in the annulus R(1 − ε) ≤ |p − c| ≤ R(1 + ε), are pairwise
+    at least s apart, and 8ε(1 + ε)R² < s²(1 − ε), then every point has at least ⌊n/2⌋ distinct
+    distances to the others. Convexity is not used, and ε = 0 gives the concyclic case. The proof
+    shows that under the hypothesis no point has three others at one distance: two points x, y
+    equidistant from a and on the same side of the line through the centre and a satisfy
+    (1 − ε)|x − y|² ≤ 8ε(1 + ε), and among three points equidistant from a two are on the same side.
+    A counting identity (a point with no three others equidistant from it sees at least (n − 1)/2
+    distances) then gives the bound. The constant 8 is best possible in the limit: the bi-regular
+    (two-ring) polygons of Erdős and Fishburn lie on the boundary s² = 8ε of the exact threshold
+    (this sharpness statement is not formalized).
+
+  authors:
+    - "Paul Lee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Paul Lee"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "51K05"]
+
+sources:
+  - title: "On sets of distances of n points"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Amer. Math. Monthly 53 (1946), 248–250"
+    relationship: "background"
+    note: >-
+      Origin of the problem (see also https://www.erdosproblems.com/982).
+
+  - title: "Erdős Problem #982: partial results, computational evidence, dead ends and the open step"
+    authors:
+      - "Paul Lee"
+    type: "web post"
+    location: "https://github.com/Paulee314/erdos982 (folder partial-results-2026-12; doi:10.5281/zenodo.24770953)"
+    relationship: "formalizes"
+    note: >-
+      Section 3 of the status report states the stability zone in normalised form (unit circle);
+      the Lean files Counting, Ledger and Stability in this project are the ones published there,
+      with module headers added. The statement for a general circle and the transfer to the
+      Euclidean plane are new in this project. Nothing else from the report is formalized here.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a1d76ef/FormalConjectures/ErdosProblems/982.lean"
+    relationship: "builds-on"
+    note: >-
+      The conclusion of the compared statement is the conclusion of erdos_982.variants.concyclic
+      from this file; the hypotheses (annulus, separation, inequality) are new and reduce to the
+      concyclic hypotheses when ε = 0.
+
+status:
+  scope: >-
+    The compared theorem is proved in full. Not formalized: the exact threshold s² > 8ε, the
+    sharpness examples, and every other result of the status report.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)", "Claude Fable 5.2 (Anthropic)"]
+      framework: "Claude agent sessions (claude.ai) with a shell on the author's computer"
+      tool_setup: >-
+        AI-generated: the agent found the statement and its proof, wrote all Lean code, compiled it
+        against Lean v4.36.0-rc1 and Mathlib, and iterated on compiler errors. The author chose
+        what to formalize, directed the work, and published it.
+      cost:
+        wall_time: "a few hours of agent time in November and December 2026"
+        spend_usd: "subscription-based"
+        hardware: "Apple Mac Studio for the Lean builds; cloud container for drafting"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author is not a professional mathematician and did not write the Lean code by hand. The
+    informal argument was also produced with Claude at the author's direction.
+
+fidelity:
+  divergences: >-
+    None known. The conclusion is written exactly as in formal-conjectures' concyclic variant. The
+    plane is EuclideanSpace ℝ (Fin 2), which formal-conjectures abbreviates as ℝ². The hypothesis
+    hs0 : 0 ≤ s is needed because s enters only through s² and the separation bound; together with
+    the strict inequality it forces s > 0, so the points are distinct.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "A second Claude agent (Anthropic), informal argument and Lean statement of the unit-circle form"
+  notes: >-
+    A second agent session refereed the informal argument, derived the exact threshold s² > 8ε, and
+    searched numerically for violations of the formal statement (none found). The fully elaborated
+    type of the compared theorem is checked to be identical between Challenge.lean and
+    Solution.lean by Comparator. No human expert has reviewed this work.
+
+alignment:
+  namespace: "Erdos982"
+  statements:
+    - source: "Stability zone, Section 3 of the status report in Paulee314/erdos982"
+      lean: "Erdos982.erdos_982.variants.near_circle"
+      module: "Solution"
+      status: "proved"
+      note: "Every point of a well-separated set near a circle has at least ⌊n/2⌋ distinct distances to the others."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement of the problem and of the concyclic variant.
