@@ -11,12 +11,14 @@ project:
     extension: if n points of the plane lie in the annulus R(1 − ε) ≤ |p − c| ≤ R(1 + ε), are pairwise
     at least s apart, and 8ε(1 + ε)R² < s²(1 − ε), then every point has at least ⌊n/2⌋ distinct
     distances to the others. Convexity is not used, and ε = 0 gives the concyclic case. The proof
-    shows that under the hypothesis no point has three others at one distance: two points x, y
-    equidistant from a and on the same side of the line through the centre and a satisfy
-    (1 − ε)|x − y|² ≤ 8ε(1 + ε), and among three points equidistant from a two are on the same side.
+    first rescales to c = 0 and R = 1, which replaces s by s/R and turns the hypothesis into
+    8ε(1 + ε) < (s/R)²(1 − ε). In that normalised picture no point has three others at one distance:
+    two points x, y equidistant from a and on the same side of the line through the centre and a
+    satisfy (1 − ε)|x − y|² ≤ 8ε(1 + ε) (for general R the right side is 8ε(1 + ε)R²), and among
+    three points equidistant from a two are on the same side.
     A counting identity (a point with no three others equidistant from it sees at least (n − 1)/2
     distances) then gives the bound. The constant 8 is best possible in the limit: the bi-regular
-    (two-ring) polygons of Erdős and Fishburn lie on the boundary s² = 8ε of the exact threshold
+    (two-ring) polygons of Erdős and Fishburn lie on the boundary s² = 8εR² of the exact threshold
     (this sharpness statement is not formalized).
 
   authors:
@@ -63,7 +65,7 @@ related_formalizations:
 
 status:
   scope: >-
-    The compared theorem is proved in full. Not formalized: the exact threshold s² > 8ε, the
+    The compared theorem is proved in full. Not formalized: the exact threshold s² > 8εR², the
     sharpness examples, and every other result of the status report.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -100,7 +102,7 @@ review:
   reviewers:
     - "A second Claude agent (Anthropic), informal argument and Lean statement of the unit-circle form"
   notes: >-
-    A second agent session refereed the informal argument, derived the exact threshold s² > 8ε, and
+    A second agent session refereed the informal argument, derived the exact threshold s² > 8ε (for R = 1), and
     searched numerically for violations of the formal statement (none found). The fully elaborated
     type of the compared theorem is checked to be identical between Challenge.lean and
     Solution.lean by Comparator. No human expert has reviewed this work.
